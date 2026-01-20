@@ -41,10 +41,14 @@ public:
 
     // 生产者： 获取一个可写的slot
     Slot* acquire_free(){
+        // 看一眼头在哪
         size_t h = free_head_.load(std::memory_order_relaxed);
+        // 看一眼尾巴在哪
         if (h == free_tail_.load(std::memory_order_acquire)) return nullptr; // 满
 
+        // 拿出ID
         int idx = free_indices_[h% PoolSize]; // 简化逻辑
+        // 把头往前移一步
         free_head_.store(h+1, std::memory_order_release);
         return &slots_[idx];
 
@@ -99,6 +103,20 @@ private:
     Slot slots_[PoolSize];
     int free_indices_[PoolSize *2]; // 简单处理 ，防止绕回bug
     int ready_indices_[PoolSize*2];
+    /***
+     * 先解释下为什么这里要用原子操作
+     * 
+     * 因为这个程序有两个线程再同时访问
+     * 线程A(driver): 在改写free_head 把空闲块拿走
+     * 线程B(algo): 在读取free_head 看看还有没有空闲块
+     * i++ 主要分为三步进行操作：1、CPU把i从内存读取到寄存器中  2、CPU在寄存器里面把值加到1  3、CPU把新的值写回内存
+     * 
+     * 如果没有锁 A 线程才进行到上述过程中的第二步(应该是2)，B线程就进来读取某个值（读取到1）
+     * 
+     * 
+     * 
+     * 
+     * **/
     std::atomic<size_t> free_head, free_tail_;
     std::atomic<size_t> ready_head_, ready_tail_;
 
