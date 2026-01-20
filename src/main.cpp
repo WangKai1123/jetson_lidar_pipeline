@@ -69,6 +69,17 @@ void algo_thread_func(){
 }
 
 
+int main(){
+    std::cout << "Starting Jetson Lidar Pipeline..." << std::endl;
+    std::thread driver(driver_thread_func);
+    std::thread algo(algo_thread_func);
+
+    driver.join();
+    algo.join();
+
+    return 0;
+}
+
 
 
 
