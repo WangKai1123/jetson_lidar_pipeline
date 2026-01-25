@@ -19,7 +19,7 @@ struct PointCloudFrame{
 
     // 在工程中，可以使用指针指向另一块预分配的大内存
     PointXYZI points[MAX_POINTS_PER_FRAME];
-}
+};
 
 
 
