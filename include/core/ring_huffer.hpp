@@ -77,10 +77,14 @@ public:
 
     // 消费者： 获取待处理
     Slot* consume(){
+        // ready_head 是那个原子变量，用来记录消费者当前处理到了队列中的哪个位置
+        // load 是原子变量的专门的读取方法， 不能直接使用 h = ready_head_  必须显式调用load()
         size_t h =  ready_head_.load(std::memory_order_relaxed);
         if (h==ready_tail_.load(std::memory_order_acquire)) return nullptr;
 
         int idx = ready_indices_[h % PoolSize];
+        
+        // 把 free_head_ 的值加一
         free_head_.store(h+1, std::memory_order_release);
         return &slots_[idx];
     }

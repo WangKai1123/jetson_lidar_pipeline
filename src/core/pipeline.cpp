@@ -75,10 +75,19 @@ void LidarPipeline::algo_loop() {
             continue;
         }
 
+        // DEBUG: 打印消费的 slot 信息
+        std::cout << "[Algo  ] Consumed slot #" << slot->id 
+                  << ", frame timestamp=" << slot->host_ptr->timestamp
+                  << ", points=" << slot->host_ptr->point_count << std::endl;
+
         // 这里仅调用算法接口，内部可以自由演进
         run_detection(slot->dev_ptr);
+        
+        std::cout << "[Algo  ] Processed slot #" << slot->id << std::endl;
 
         frame_pool_.release(slot);
+        std::cout << "[Algo  ] Released slot #" << slot->id 
+                  << " back to free queue" << std::endl;
 
         stats_.processed_frames.fetch_add(1, std::memory_order_relaxed);
     }
