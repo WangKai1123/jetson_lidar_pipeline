@@ -15,6 +15,7 @@ struct PointXYZI {
 // 将一整块内存在"统一内存"中分配的一帧点云
 struct PointCloudFrame {
     std::uint64_t timestamp;
+    
     std::uint32_t point_count;
     
     // 性能分析时间戳（微秒级，用于计算端到端延迟）

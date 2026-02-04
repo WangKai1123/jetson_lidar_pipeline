@@ -13,6 +13,11 @@
 int main() {
     std::cout << "Starting Jetson Lidar Pipeline..." << std::endl;
 
+
+
+
+
+    // 这个代码是入口代码，在这里的时候调用pipeline 这个类的构造函数
     LidarPipeline pipeline;
     // Demo：简单运行 3 秒后退出；工程中可改为 run() + 信号控制
     pipeline.run_for(std::chrono::seconds(3));

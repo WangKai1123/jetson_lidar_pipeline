@@ -25,8 +25,8 @@ struct PipelineStats {
     std::atomic<std::uint64_t> max_kernel_time_us{0};
     
     // 用于计算 FPS 的临时计数器（每秒重置）
-    std::atomic<std::uint64_t> last_produced_count{0};
-    std::atomic<std::uint64_t> last_processed_count{0};
+    std::atomic<std::uint64_t> last_produced_count{0};  // 上一秒的生产帧数    
+    std::atomic<std::uint64_t> last_processed_count{0}; // 上一秒的处理帧数  
     
     // 更新延迟统计（线程安全的 min/max 更新）
     void update_e2e_latency(std::uint64_t latency_us) {

@@ -16,6 +16,9 @@ void* allocate_jetson_memory(std::size_t size) {
     unsigned int flags = cudaHostAllocMapped | cudaHostAllocWriteCombined;
 
     // 调用 CUDA API 分配 pinned / zero-copy 内存
+    // CUDA运行时分配 pinned/zero-copy 内存                                                                                   
+    // 内存物理上位于CPU可访问区域                                                                                            
+    // 同时映射到GPU地址空间
     cudaError_t err = cudaHostAlloc(&ptr, size, flags);
     if (err != cudaSuccess) {
         throw std::runtime_error(
@@ -23,6 +26,7 @@ void* allocate_jetson_memory(std::size_t size) {
             cudaGetErrorString(err)
         );
     }
+    // 分配失败，返回错误信息和内存地址
     return ptr;
 }
 

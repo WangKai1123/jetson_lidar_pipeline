@@ -25,7 +25,7 @@ public:
           free_tail_(PoolSize),
           ready_head_(0),
           ready_tail_(0) {
-        // 预分配所有帧内存
+        // 预分配所有帧内存，分配4帧的零拷贝内存
         for (std::size_t i = 0; i < PoolSize; ++i) {
             void* raw = allocate_jetson_memory(sizeof(PointCloudFrame));
             slots_[i].host_ptr = static_cast<PointCloudFrame*>(raw);
