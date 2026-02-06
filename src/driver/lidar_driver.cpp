@@ -78,12 +78,13 @@ void LidarDriver::driver_loop() {
                   << " for frame " << frame_count << std::endl;
 
         // 使用模拟函数填充一帧点云（CPU 写入到零拷贝内存）
-        fill_simulated_pointcloud(slot->host_ptr, frame_count);
+        //fill_simulated_pointcloud(slot->host_ptr, frame_count);
+         fill_simulated_pointcloud(slot->lidar_host_ptr, frame_count);
         
         // DEBUG: 打印填充完成信息
         std::cout << "[Driver] Filled slot #" << slot->id 
-                  << " with " << slot->host_ptr->point_count << " points, "
-                  << "timestamp=" << slot->host_ptr->timestamp << std::endl;
+                  << " with " << slot->lidar_host_ptr->point_count << " points, "
+                  << "timestamp=" << slot->lidar_host_ptr->timestamp << std::endl;
 
         // 发布到就绪队列，供算法线程消费
         pool_->produce(slot);

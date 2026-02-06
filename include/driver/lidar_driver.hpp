@@ -6,10 +6,10 @@
 
 #include "../core/ring_buffer.hpp"
 #include "../core/stats.hpp"
-
+#include "../core/multi_modal_ring_buffer.hpp"
 // 前置声明，避免循环依赖。
 // 使用配置中的 FRAME_POOL_SIZE 作为环形缓冲池大小。
-using LidarFramePool = FramePool<lidar_config::FRAME_POOL_SIZE>;
+using LidarFramePool = MultiModalFramePool<lidar_config::FRAME_POOL_SIZE>;
 
 class LidarDriver {
 public:

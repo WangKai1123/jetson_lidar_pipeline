@@ -6,14 +6,11 @@
 
 
 
-
-
-
-
-
-
-
-
+  struct Detection{
+    float confidence; // 置信度
+    int class_id;
+    float bbox[6];  //3D 边界框
+  };
 
 
 
@@ -42,11 +39,11 @@
 
 
 
-  }
+  };
 
 
 
-  struct multi_modal_frame
+  struct MultiModalFrame
   {
     /* data */
     std::uint64_t sync_timestamp; // 同步时间戳
@@ -67,7 +64,7 @@
     }fusion_result;
 
     // 时间同步质量指标
-    float time_sync_qulity;   // 时间同步质量
+    float time_sync_quality;   // 时间同步质量
     bool is_synchronized;   // 是否已经同步
 
     // 深度图生成方法

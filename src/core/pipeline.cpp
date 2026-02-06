@@ -101,11 +101,11 @@ void LidarPipeline::algo_loop() {
 
         // DEBUG: 打印消费的 slot 信息
         std::cout << "[Algo  ] Consumed slot #" << slot->id 
-                  << ", frame timestamp=" << slot->host_ptr->timestamp
-                  << ", points=" << slot->host_ptr->point_count << std::endl;
+                  << ", frame timestamp=" << slot->host_ptr->lidar_frame.timestamp
+                  << ", points=" << slot->host_ptr->lidar_frame.point_count << std::endl;
 
         // 这里仅调用算法接口，内部可以自由演进
-        run_detection(slot->dev_ptr);
+        run_detection(&slot->host_ptr->lidar_frame);
         
         std::cout << "[Algo  ] Processed slot #" << slot->id << std::endl;
 

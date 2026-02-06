@@ -15,12 +15,12 @@ namespace sensor_config
     
     constexpr int CAMERA_WIDTH=1920;
     constexpr int CAMERA_HEIGHT=1080;
-    constexpr int CAMEAR_CHANNELS=3;
+    constexpr int CAMERA_CHANNELS=3;
     constexpr float CAMERA_FOS=30.0f;
 } // namespace sensor_config
 
 
-struct image_frame
+struct ImageFrame
 {
     /* data */
 
